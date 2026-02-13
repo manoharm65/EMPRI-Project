@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Flask
+instance/
+.webassets-cache
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+uploads/*.tif
+uploads/*.tiff
+output/*.png
+output/*.jpg
+output/*.tif
+output/*.tiff
+output/*.csv
+
+# Keep folders but ignore contents
+!uploads/.gitkeep
+!output/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db

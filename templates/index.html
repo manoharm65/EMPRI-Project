@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TIF Band Viewer - ArcMap Style</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-row">
+                <div class="header-title">
+                    <h1>🗺️ TIF Band Viewer</h1>
+                    <p class="subtitle">Band combination visualizer</p>
+                </div>
+
+                <div class="header-actions">
+                    <label class="theme-label" for="themeSelect">Theme</label>
+                    <select id="themeSelect" class="theme-select" aria-label="Theme">
+                        <option value="purple" selected>Purple</option>
+                        <option value="green">Green</option>
+                    </select>
+
+                    <label class="theme-label" for="modeSelect">Mode</label>
+                    <select id="modeSelect" class="theme-select" aria-label="Mode">
+                        <option value="light" selected>Light</option>
+                        <option value="dark">Dark</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel: Controls -->
+            <div class="control-panel">
+                <div class="panel-section">
+                    <h2>📁 Load Image</h2>
+                    <div class="upload-area">
+                        <input type="file" id="fileInput" accept=".tif,.tiff" />
+                        <label for="fileInput" class="upload-label">
+                            <span class="upload-icon">📤</span>
+                            <span>Choose TIF File</span>
+                        </label>
+                        <div id="fileName" class="file-name"></div>
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h2>🎨 Band Combination</h2>
+                    <select id="bandCombo" class="control-select">
+                        <optgroup label="RGB Combinations">
+                            <option value="RGB" selected>RGB </option>
+                            <option value="RBG">RBG</option>
+                            <option value="GRB">GRB</option>
+                            <option value="GBR">GBR</option>
+                            <option value="BRG">BRG (False Color)</option>
+                            <option value="BGR">BGR</option>
+                        </optgroup>
+                        <optgroup label="Single Band">
+                            <option value="R">Red Band Only</option>
+                            <option value="G">Green Band Only</option>
+                            <option value="B">Blue Band Only</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <div class="panel-section">
+                    <h2>📊 Stretch Type</h2>
+                    <select id="stretchType" class="control-select">
+                        <option value="percentile" selected>Percentile (2-98%)</option>
+                        <option value="minmax">Min-Max</option>
+                        <option value="stddev">Standard Deviation</option>
+                    </select>
+                </div>
+
+                <div class="panel-section">
+                    <button id="renderBtn" class="btn btn-primary" disabled>
+                        🖼️ Render Image
+                    </button>
+                    <button id="saveBtn" class="btn btn-success" disabled>
+                        💾 Save Image
+                    </button>
+                </div>
+
+                <div class="panel-section info-section" id="imageInfo" style="display: none;">
+                    <h2>ℹ️ Image Info</h2>
+                    <div class="info-content">
+                        <p><strong>Dimensions:</strong> <span id="dimensions">-</span></p>
+                        <p><strong>Bands:</strong> <span id="bands">-</span></p>
+                        <p><strong>Pixel Size:</strong> <span id="pixelSize">-</span></p>
+                        <p><strong>CRS:</strong> <span id="crs">-</span></p>
+                        <p><strong>Data Type:</strong> <span id="dtype">-</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Image Display -->
+            <div class="display-panel">
+                <div class="image-container" id="imageContainer">
+                    <div class="placeholder">
+                        <div class="placeholder-icon">🌍</div>
+                        <p>Upload a TIF image to begin</p>
+                        <small>Supported formats: .tif, .tiff</small>
+                    </div>
+                    <img id="displayImage" src="" alt="Rendered Image" style="display: none;" />
+                    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Processing...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Built with ❤️ for geospatial visualization | Band combinations work</p>
+        </footer>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
